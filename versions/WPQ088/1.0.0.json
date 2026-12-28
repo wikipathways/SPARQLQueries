@@ -1,0 +1,47 @@
+{
+ "id": "WPQ088",
+ "iri": "https://sparql.wikipathways.org/.well-known/sparql-examples/WPQ088",
+ "label": "Pathways linking to WikiPathways not on the new website",
+ "description": "Lists of pathways that link to a WikiPathways that has not been made available on the new website.",
+ "version": "1.0.0",
+ "created": "2026-12-28",
+ "modified": "2026-12-28",
+ "creators": [
+  {
+   "iri": "https://orcid.org/0000-0001-7542-0286",
+   "name": "Egon Willighagen"
+  }
+ ],
+ "contributors": [
+  {
+   "iri": "https://orcid.org/0000-0001-7542-0286",
+   "name": "Egon Willighagen"
+  }
+ ],
+ "license": "https://wiki.creativecommons.org/CC0",
+ "categories": [
+  "https://sparql.wikipathways.org/.well-known/sparql-examples/category/Curation"
+ ],
+ "keywords": [
+  "curation"
+ ],
+ "level": null,
+ "target": "https://sparql.wikipathways.org/sparql",
+ "federatesWith": [],
+ "references": [],
+ "derivedFrom": [],
+ "testedAgainst": null,
+ "deprecated": false,
+ "replacedBy": null,
+ "queryType": "select",
+ "query": "PREFIX pav: <http://purl.org/pav/>\nPREFIX dc: <http://purl.org/dc/terms/>\nPREFIX wp: <http://vocabularies.wikipathways.org/wp#>\n\nSELECT DISTINCT ?pathway ?linkedPathway WHERE {\n  ?pathway pav:hasVersion ?pathwayVersion .\n  ?pathwayVersion a wp:Pathway .\n  ?linkedPathway dc:isPartOf ?pathwayVersion .\n  ?linkedPathway a wp:Pathway .\n  MINUS { ?linkedPathway pav:hasVersion [] }\n  FILTER (STRSTARTS(STR(?linkedPathway), \"https://identifiers.org/wikipathways/\"))\n}",
+ "params": [],
+ "expect": {
+  "minResults": 1
+ },
+ "path": "G. Curation/PWsLinkingToOtherPathways.ttl",
+ "aliases": [
+  "G. Curation/PWsLinkingToOtherPathways.rq"
+ ],
+ "commit": "797a98d31988ddca05e3dbc09a3918135ea6ab1b"
+}

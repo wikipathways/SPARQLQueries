@@ -1,0 +1,19 @@
+# title: Pathways linking to WikiPathways not on the new website
+# category: Curation
+# description: Lists of pathways that link to a WikiPathways that has not been made available on the new website.
+#
+# WPQ088 version 1.0.0, https://sparql.wikipathways.org/.well-known/sparql-examples/WPQ088
+# Generated from G. Curation/PWsLinkingToOtherPathways.ttl in wikipathways/SPARQLQueries at 797a98d31988; edit the .ttl file, not this one.
+
+PREFIX pav: <http://purl.org/pav/>
+PREFIX dc: <http://purl.org/dc/terms/>
+PREFIX wp: <http://vocabularies.wikipathways.org/wp#>
+
+SELECT DISTINCT ?pathway ?linkedPathway WHERE {
+  ?pathway pav:hasVersion ?pathwayVersion .
+  ?pathwayVersion a wp:Pathway .
+  ?linkedPathway dc:isPartOf ?pathwayVersion .
+  ?linkedPathway a wp:Pathway .
+  MINUS { ?linkedPathway pav:hasVersion [] }
+  FILTER (STRSTARTS(STR(?linkedPathway), "https://identifiers.org/wikipathways/"))
+}
