@@ -18,7 +18,7 @@ wpq:WPQ088 a sh:SPARQLExecutable, sh:SPARQLSelectExecutable ;
     rdfs:comment "Lists of pathways that link to a WikiPathways that has not been made available on the new website."@en ;
     schema:version "1.0.0" ;
     dcterms:created "2026-12-28"^^xsd:date ;
-    dcterms:creator <https://github.com/egonw> ;
+    dcterms:creator <https://orcid.org/0000-0001-7542-0286> ;
     dcterms:contributor <https://orcid.org/0000-0001-7542-0286> ;
     dcterms:license <https://wiki.creativecommons.org/CC0> ;
     dcterms:subject wpcat:Curation ;
