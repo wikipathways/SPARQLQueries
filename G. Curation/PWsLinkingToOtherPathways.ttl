@@ -1,0 +1,40 @@
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix param: <https://w3id.org/snorql/param#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix schema: <https://schema.org/> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix snorql: <https://w3id.org/snorql/ns#> .
+@prefix spex: <https://purl.expasy.org/sparql-examples/ontology#> .
+@prefix wpcat: <https://sparql.wikipathways.org/.well-known/sparql-examples/category/> .
+@prefix wpq: <https://sparql.wikipathways.org/.well-known/sparql-examples/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+wpq:WPQ088 a sh:SPARQLExecutable, sh:SPARQLSelectExecutable ;
+    dcterms:identifier "WPQ088" ;
+    rdfs:label "Pathways linking to WikiPathways not on the new website"@en ;
+    rdfs:comment "Lists of pathways that link to a WikiPathways that has not been made available on the new website."@en ;
+    schema:version "1.0.0" ;
+    dcterms:created "2026-12-28"^^xsd:date ;
+    dcterms:creator <https://github.com/egonw> ;
+    dcterms:contributor <https://orcid.org/0000-0001-7542-0286> ;
+    dcterms:license <https://wiki.creativecommons.org/CC0> ;
+    dcterms:subject wpcat:Curation ;
+    schema:keywords "curation" ;
+    schema:target <https://sparql.wikipathways.org/sparql> ;
+    snorql:alias "G. Curation/PWsLinkingToOtherPathways.rq" ;
+    prov:wasDerivedFrom <https://github.com/wikipathways/SPARQLQueries/blob/fa9e83ba0da9ac61f188219e5b7d91ea73f7a5cc/G.%20Curation/PWsLinkingToOtherPathways.rq> ;
+    snorql:expect [ snorql:minResults 1 ] ;
+    sh:select """PREFIX pav: <http://purl.org/pav/>
+PREFIX dc: <http://purl.org/dc/terms/>
+
+SELECT DISTINCT ?pathway ?linkedPathway WHERE {
+  ?pathway pav:hasVersion ?pathwayVersion .
+  ?pathwayVersion a wp:Pathway .
+  ?linkedPathway dc:isPartOf ?pathwayVersion .
+  ?linkedPathway a wp:Pathway .
+  MINUS { ?linkedPathway pav:hasVersion [] }
+  FILTER (STRSTARTS(STR(?linkedPathway), "https://identifiers.org/wikipathways/"))
+}""" .
