@@ -29,6 +29,7 @@ wpq:WPQ088 a sh:SPARQLExecutable, sh:SPARQLSelectExecutable ;
     snorql:expect [ snorql:minResults 1 ] ;
     sh:select """PREFIX pav: <http://purl.org/pav/>
 PREFIX dc: <http://purl.org/dc/terms/>
+PREFIX wp: <http://vocabularies.wikipathways.org/wp#>
 
 SELECT DISTINCT ?pathway ?linkedPathway WHERE {
   ?pathway pav:hasVersion ?pathwayVersion .
