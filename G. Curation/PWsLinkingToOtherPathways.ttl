@@ -25,7 +25,6 @@ wpq:WPQ088 a sh:SPARQLExecutable, sh:SPARQLSelectExecutable ;
     schema:keywords "curation" ;
     schema:target <https://sparql.wikipathways.org/sparql> ;
     snorql:alias "G. Curation/PWsLinkingToOtherPathways.rq" ;
-    prov:wasDerivedFrom <https://github.com/wikipathways/SPARQLQueries/blob/fa9e83ba0da9ac61f188219e5b7d91ea73f7a5cc/G.%20Curation/PWsLinkingToOtherPathways.rq> ;
     snorql:expect [ snorql:minResults 1 ] ;
     sh:select """PREFIX pav: <http://purl.org/pav/>
 PREFIX dc: <http://purl.org/dc/terms/>
